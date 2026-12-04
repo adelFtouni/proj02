@@ -1,0 +1,374 @@
+
+/* =========================================
+   1. GLOBAL STYLES
+========================================= */
+
+:root {
+    font-family: Inter, Arial, Helvetica, sans-serif;
+    color: #172554;
+    background: #f1f5ff;
+
+    --blue-dark: #142d63;
+    --blue: #2563eb;
+    --blue-light: #60a5fa;
+    --blue-pale: #eff6ff;
+
+    --text-primary: #172554;
+    --text-secondary: #64748b;
+
+    --border: #dbe5f5;
+    --white: #ffffff;
+
+    --success: #15803d;
+    --success-bg: #f0fdf4;
+
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+
+    background:
+        radial-gradient(circle at top left, #dbeafe 0, transparent 35%),
+        linear-gradient(135deg, #f8faff, #edf4ff);
+
+    color: var(--text-primary);
+}
+
+button,
+input {
+    font: inherit;
+}
+
+a {
+    color: var(--blue);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--blue-dark);
+}
+
+
+/* =========================================
+   2. PAGE CONTAINER
+========================================= */
+
+main {
+    width: calc(100% - 40px);
+    max-width: 440px;
+
+    margin: 80px auto;
+    padding: 40px;
+
+    background: var(--white);
+    border: 1px solid rgba(219, 229, 245, 0.9);
+    border-radius: 18px;
+
+    box-shadow:
+        0 15px 45px rgba(20, 45, 99, 0.08),
+        0 3px 10px rgba(20, 45, 99, 0.03);
+
+    animation: pageEnter 0.55s ease both;
+}
+
+h1 {
+    margin: 0 0 12px;
+
+    color: var(--blue-dark);
+    font-size: 29px;
+    font-weight: 750;
+    letter-spacing: -0.8px;
+}
+
+main > p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   3. FORMS
+========================================= */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    margin-top: 30px;
+}
+
+form div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+label {
+    color: var(--blue-dark);
+    font-size: 14px;
+    font-weight: 650;
+}
+
+input {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+
+    color: var(--text-primary);
+    background: #fbfdff;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+input::placeholder {
+    color: #94a3b8;
+}
+
+input:hover {
+    border-color: #93c5fd;
+}
+
+input:focus {
+    background: var(--white);
+    border-color: var(--blue);
+
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
+/* Browser-detected invalid input */
+
+input:user-invalid {
+    border-color: var(--danger);
+    background: #fffafa;
+}
+
+input:user-invalid:focus {
+    box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.10);
+}
+
+/* Browser-detected valid input */
+
+input:user-valid {
+    border-color: #86cda0;
+}
+
+
+/* =========================================
+   4. BUTTONS
+========================================= */
+
+button {
+    width: 100%;
+    min-height: 49px;
+    padding: 12px 18px;
+
+    color: var(--white);
+    background: linear-gradient(
+        135deg,
+        var(--blue-dark),
+        var(--blue)
+    );
+
+    border: none;
+    border-radius: 9px;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 14px rgba(37, 99, 235, 0.18);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        opacity 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
+}
+
+button:active:not(:disabled) {
+    transform: translateY(0) scale(0.99);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+
+/* =========================================
+   5. LINKS AND FOOTER TEXT
+========================================= */
+
+main > p:last-child {
+    margin-top: 25px;
+    text-align: center;
+    font-size: 14px;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--blue-light);
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   6. ERROR FEEDBACK
+========================================= */
+
+[role="alert"] {
+    margin: 0;
+    padding: 12px 14px;
+
+    color: var(--danger);
+    background: var(--danger-bg);
+
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+
+    font-size: 13px;
+    line-height: 1.5;
+
+    animation: errorShake 0.35s ease;
+}
+
+/* =========================================
+   7. SUCCESS FEEDBACK
+   Apply this class to a success message
+   when one is rendered by React.
+========================================= */
+
+.form-feedback--success {
+    margin: 0;
+    padding: 12px 14px;
+
+    color: var(--success);
+    background: var(--success-bg);
+
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+
+    font-size: 13px;
+
+    animation: successEnter 0.35s ease;
+}
+
+
+/* =========================================
+   8. DASHBOARD
+========================================= */
+
+main:has(h1) {
+    transition: box-shadow 0.25s ease;
+}
+
+main:has(h1):hover {
+    box-shadow:
+        0 18px 50px rgba(20, 45, 99, 0.10),
+        0 3px 10px rgba(20, 45, 99, 0.04);
+}
+
+
+/* =========================================
+   9. ANIMATIONS
+========================================= */
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes errorShake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-4px);
+    }
+
+    50% {
+        transform: translateX(4px);
+    }
+
+    75% {
+        transform: translateX(-2px);
+    }
+}
+
+@keyframes successEnter {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================
+   10. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 600px) {
+    main {
+        margin: 35px auto;
+        padding: 28px 22px;
+        border-radius: 14px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+}
+
+
+/* =========================================
+   11. ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
