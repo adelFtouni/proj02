@@ -20,3 +20,8 @@ export interface SignInData {
     email: string;
     password: string;
 }
+
+export interface ApiResponse<T> {
+    message: string;
+    data: T;
+}
