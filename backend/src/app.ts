@@ -29,9 +29,7 @@ app.use(express.json({
     limit: "10kb"
 }));
 
-app.use(cors({
-    origin: process.env.CLIENT_URL || "http://localhost:5173"
-}));
+
 // Dependencies
 const userRepository = new UserRepository();
 const passwordService = new PasswordService();
