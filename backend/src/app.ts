@@ -61,7 +61,7 @@ app.get("/api/health", async (req, res, next) => {
     }
 });
 // Routes
-app.use("/api/auth", createAuthRouter(authController,authMiddleware));
+app.use("/auth", createAuthRouter(authController,authMiddleware));
 
 // Error handling (must be after routes)
 app.use(errorMiddleware);
